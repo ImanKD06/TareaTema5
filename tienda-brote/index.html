@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brote · Tienda de plantas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>🌿 Brote</h1>
+    <a href="#carrito" class="enlace-carrito">
+      🛒 Carrito <span id="contador" class="contador">0</span>
+    </a>
+  </header>
+
+  <main class="contenedor">
+
+    <section aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Catálogo</h2>
+
+      <div id="catalogo" class="catalogo">
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🪴</div>
+          <h3>Monstera</h3>
+          <p class="precio">24,90 €</p>
+          <button type="button" class="btn-anadir" data-id="1" data-precio="24.90">Añadir</button>
+        </article>
+
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🌵</div>
+          <h3>Cactus</h3>
+          <p class="precio">8,50 €</p>
+          <button type="button" class="btn-anadir" data-id="2" data-precio="8.50">Añadir</button>
+        </article>
+
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🌴</div>
+          <h3>Palmera areca</h3>
+          <p class="precio">32,00 €</p>
+          <button type="button" class="btn-anadir" data-id="3" data-precio="32.00">Añadir</button>
+        </article>
+
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🌸</div>
+          <h3>Orquídea</h3>
+          <p class="precio">19,95 €</p>
+          <button type="button" class="btn-anadir" data-id="4" data-precio="19.95">Añadir</button>
+        </article>
+
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🌻</div>
+          <h3>Girasol enano</h3>
+          <p class="precio">11,00 €</p>
+          <button type="button" class="btn-anadir" data-id="5" data-precio="11.00">Añadir</button>
+        </article>
+
+        <article class="producto">
+          <div class="foto" aria-hidden="true">🎍</div>
+          <h3>Bambú de la suerte</h3>
+          <p class="precio">14,75 €</p>
+          <button type="button" class="btn-anadir" data-id="6" data-precio="14.75">Añadir</button>
+        </article>
+      </div>
+    </section>
+
+    <aside id="carrito" class="panel carrito">
+      <h2>Tu carrito</h2>
+      <ul id="lista-carrito"></ul>
+      <p id="carrito-vacio" class="vacio">El carrito está vacío.</p>
+      <p class="linea-total">Subtotal <span id="subtotal">0,00 €</span></p>
+      <p class="linea-total">Envío <span id="gastos-envio">Elige una opción</span></p>
+      <p class="total">Total <strong id="total">0,00 €</strong></p>
+    </aside>
+
+    <section class="panel pedido" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido">Finalizar pedido</h2>
+
+      <form id="form-pedido" method="post" novalidate>
+
+        <fieldset>
+          <legend>Datos de envío</legend>
+
+          <div class="campo ancho">
+            <label for="nombre">Nombre y apellidos</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name">
+          </div>
+
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+
+          <div class="campo">
+            <label for="movil">Móvil</label>
+            <input type="tel" id="movil" name="movil" autocomplete="tel" inputmode="numeric" placeholder="600123123">
+          </div>
+
+          <div class="campo">
+            <label for="dni">DNI</label>
+            <input type="text" id="dni" name="dni" maxlength="9" placeholder="12345678Z">
+          </div>
+
+          <div class="campo">
+            <label for="cp">Código postal</label>
+            <input type="text" id="cp" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5">
+          </div>
+
+          <div class="campo ancho">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" autocomplete="street-address">
+          </div>
+
+          <div class="campo ancho">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" name="provincia">
+              <option value="">Elige una provincia</option>
+              <option value="A">Alicante</option>
+              <option value="B">Barcelona</option>
+              <option value="CS">Castellón</option>
+              <option value="M">Madrid</option>
+              <option value="MU">Murcia</option>
+              <option value="SE">Sevilla</option>
+              <option value="V">Valencia</option>
+              <option value="Z">Zaragoza</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tipo de envío</legend>
+
+          <div class="opcion">
+            <input type="radio" id="envio-estandar" name="envio" value="estandar">
+            <label for="envio-estandar">Estándar (3-5 días) · 3,95 €</label>
+          </div>
+          <div class="opcion">
+            <input type="radio" id="envio-urgente" name="envio" value="urgente">
+            <label for="envio-urgente">Urgente (24 h) · 7,95 €</label>
+          </div>
+          <div class="opcion">
+            <input type="radio" id="envio-recogida" name="envio" value="recogida">
+            <label for="envio-recogida">Recogida en tienda · gratis</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pago (simulado)</legend>
+
+          <div class="campo ancho">
+            <label for="tarjeta">Número de tarjeta</label>
+            <input type="text" id="tarjeta" name="tarjeta" autocomplete="cc-number" inputmode="numeric" placeholder="4111 1111 1111 1111">
+          </div>
+
+          <div class="campo">
+            <label for="caducidad">Caducidad</label>
+            <input type="text" id="caducidad" name="caducidad" autocomplete="cc-exp" inputmode="numeric" placeholder="MM/AA">
+          </div>
+
+          <div class="campo">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" autocomplete="cc-csc" inputmode="numeric" placeholder="123">
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="notas">Notas para el pedido</label>
+          <textarea id="notas" name="notas" rows="3" maxlength="200"></textarea>
+          <small><span id="num-caracteres">0</span>/200 caracteres</small>
+        </div>
+
+        <div class="opcion">
+          <input type="checkbox" id="condiciones" name="condiciones" value="si">
+          <label for="condiciones">Acepto las condiciones de compra</label>
+        </div>
+
+        <button type="submit" id="btn-pagar" class="btn-pagar">Pagar</button>
+      </form>
+
+      <div id="resumen" hidden></div>
+    </section>
+  </main>
+
+</body>
+</html>
